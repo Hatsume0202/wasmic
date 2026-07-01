@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Wasmic — WASM Bytecode Sonification Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Background canvas for particles ── -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ── Header ── -->
+  <header>
+    <h1>🎵 Wasmic</h1>
+    <p class="subtitle">WebAssembly Bytecode Sonification Engine</p>
+  </header>
+
+  <!-- ── Upload zone ── -->
+  <section id="upload-section">
+    <div id="drop-zone">
+      <div class="drop-icon">📦</div>
+      <p>Drag &amp; drop a <code>.wasm</code> file here</p>
+      <p class="or">— or —</p>
+      <label class="btn-file">
+        Choose file
+        <input type="file" id="file-input" accept=".wasm,application/wasm,application/octet-stream" hidden>
+      </label>
+    </div>
+    <p id="file-info" class="hidden"></p>
+  </section>
+
+  <!-- ── Controls ── -->
+  <section id="controls" class="hidden">
+    <div class="control-group">
+      <button id="btn-play" class="btn btn-play" title="Play">▶</button>
+      <button id="btn-pause" class="btn btn-pause" title="Pause">⏸</button>
+      <button id="btn-stop" class="btn btn-stop" title="Stop">⏹</button>
+    </div>
+
+    <div class="control-group">
+      <label for="bpm-slider">BPM <span id="bpm-value">120</span></label>
+      <input type="range" id="bpm-slider" min="60" max="200" value="120" step="1">
+    </div>
+
+    <div class="control-group">
+      <label for="volume-slider">Vol <span id="vol-value">70</span>%</label>
+      <input type="range" id="volume-slider" min="0" max="100" value="70" step="1">
+    </div>
+  </section>
+
+  <!-- ── Instrument legend ── -->
+  <section id="legend" class="hidden">
+    <span class="legend-item"><span class="dot" style="background:#00FFFF"></span> Lead Synth</span>
+    <span class="legend-item"><span class="dot" style="background:#FF00FF"></span> Bass</span>
+    <span class="legend-item"><span class="dot" style="background:#FFFF00"></span> Pad / Chords</span>
+    <span class="legend-item"><span class="dot" style="background:#00FF00"></span> Arpeggio</span>
+    <span class="legend-item"><span class="dot" style="background:#BF40FF"></span> Percussion</span>
+  </section>
+
+  <!-- ── Info overlay ── -->
+  <section id="info-panel" class="hidden">
+    <div id="now-playing">
+      <span id="np-function">—</span>
+      <span id="np-opcode">—</span>
+    </div>
+    <div id="progress-bar-track">
+      <div id="progress-bar-fill"></div>
+    </div>
+    <div id="time-display">00:00 / 00:00</div>
+  </section>
+
+  <!-- ── Stats ── -->
+  <section id="stats" class="hidden">
+    <span id="stat-funcs">Functions: —</span>
+    <span id="stat-opcodes">Opcodes: —</span>
+    <span id="stat-events">Events: —</span>
+  </section>
+
+  <!-- ── Execution trace canvas ── -->
+  <canvas id="trace-canvas" class="hidden"></canvas>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

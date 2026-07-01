@@ -1,0 +1,316 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Wasmic — Synthwave / Cyberpunk dark theme
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0a0a1a;
+  --bg-panel: #111133;
+  --bg-panel-alt: #151540;
+  --text: #e0e0f0;
+  --text-dim: #8888aa;
+  --accent-cyan: #00FFFF;
+  --accent-magenta: #FF00FF;
+  --accent-yellow: #FFFF00;
+  --accent-green: #00FF00;
+  --accent-purple: #BF40FF;
+  --border: #222255;
+  --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.4);
+  --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.4);
+  --radius: 8px;
+  --font: 'Courier New', 'Consolas', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Background canvas ── */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+header, section, canvas#trace-canvas {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: var(--glow-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+}
+
+/* ── Sections ── */
+section {
+  width: 90%;
+  max-width: 900px;
+  margin: 0.75rem auto;
+  padding: 1rem 1.5rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ── Upload zone ── */
+#drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: pointer;
+}
+
+#drop-zone.drag-over {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 255, 255, 0.05);
+  box-shadow: var(--glow-cyan);
+}
+
+.drop-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+#drop-zone p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.or {
+  margin: 0.5rem 0;
+}
+
+.btn-file {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+.btn-file:hover {
+  box-shadow: var(--glow-cyan);
+}
+
+#file-info {
+  margin-top: 0.5rem;
+  color: var(--accent-green);
+  text-align: center;
+}
+
+/* ── Controls ── */
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-panel-alt);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-play { border-color: var(--accent-green); color: var(--accent-green); }
+.btn-pause { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+.btn-stop { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  cursor: pointer;
+  box-shadow: var(--glow-cyan);
+}
+
+/* ── Legend ── */
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ── Info panel ── */
+#info-panel {
+  text-align: center;
+}
+
+#now-playing {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+#np-function {
+  color: var(--accent-cyan);
+  font-weight: bold;
+}
+
+#np-opcode {
+  color: var(--accent-green);
+}
+
+#progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+#progress-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+#time-display {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ── Stats ── */
+#stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ── Trace canvas ── */
+#trace-canvas {
+  width: 90%;
+  max-width: 900px;
+  height: 120px;
+  display: block;
+  margin: 0.75rem auto;
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
+/* ── Helpers ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+  section {
+    padding: 0.75rem 1rem;
+  }
+  #controls {
+    flex-direction: column;
+  }
+  #now-playing {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
